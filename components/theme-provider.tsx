@@ -7,5 +7,15 @@ import {
 } from 'next-themes'
 
 export function ThemeProvider({ children, ...props }: ThemeProviderProps) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>
+  const memoizedChildren = React.useMemo(() => children, [children])
+
+  return (
+    <NextThemesProvider 
+      {...props} 
+      attribute="class"
+      defaultTheme="system"
+    >
+      {memoizedChildren}
+    </NextThemesProvider>
+  )
 }
