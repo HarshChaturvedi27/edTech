@@ -18,7 +18,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <title>Excellence Academy</title>
+        <meta name="description" content="Transform your academic journey with proven teaching methodology" />
+      </head>
       <body className={inter.className}>{children}</body>
     </html>
   )
 }
+
